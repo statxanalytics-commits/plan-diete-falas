@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Plani Dietik Falas 7 Ditë — SoHealthy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pine:      #1B3F2F;
+      --alabaster: #ECEFE8;
+      --aloe:      #71B5A2;
+      --goji:      #B74949;
+      --muted:     #6B7F72;
+      --surface:   #F5F7F2;
+      --white:     #ffffff;
+      --border:    rgba(27,63,47,0.1);
+    }
+
+    html, body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--alabaster);
+      color: var(--pine);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: var(--pine);
+      padding: 16px 20px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .header-logo { width: 36px; height: 36px; border-radius: 9px; overflow: hidden; flex-shrink: 0; }
+    .header-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .header-brand { font-size: 10px; letter-spacing: 2.5px; font-weight: 600; color: var(--aloe); margin-bottom: 2px; }
+    .header-title { font-size: 17px; font-weight: 700; color: var(--alabaster); line-height: 1.2; }
+    .header-sub { font-size: 12px; color: rgba(236,239,232,0.55); margin-top: 1px; }
+
+    .hero { background: var(--pine); padding: 0 20px 24px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(113,181,162,0.2); border-radius: 20px; padding: 5px 12px;
+      font-size: 11px; font-weight: 700; color: var(--aloe);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .hero-stat { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 10px 8px; text-align: center; }
+    .hero-stat-num { font-size: 18px; font-weight: 700; color: var(--alabaster); }
+    .hero-stat-label { font-size: 10px; color: rgba(236,239,232,0.5); margin-top: 2px; letter-spacing: 0.5px; }
+
+    .rules-card { margin: 14px 16px 0; background: var(--white); border-radius: 16px; padding: 16px; border: 0.5px solid var(--border); }
+    .rules-title { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .rule-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+    .rule-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .rule-icon { width: 30px; height: 30px; border-radius: 8px; background: rgba(113,181,162,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rule-text { font-size: 13px; color: var(--pine); line-height: 1.45; padding-top: 5px; }
+    .rule-text strong { font-weight: 700; }
+
+    .day-nav { padding: 14px 16px 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .day-nav::-webkit-scrollbar { display: none; }
+    .day-tabs { display: flex; gap: 6px; width: max-content; padding-bottom: 2px; }
+    .day-tab {
+      padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
+      border: 1.5px solid var(--border); background: var(--white); color: var(--muted);
+      cursor: pointer; white-space: nowrap; transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+    }
+    .day-tab.active { background: var(--pine); border-color: var(--pine); color: var(--alabaster); }
+
+    .day-content { display: none; padding: 14px 16px 0; }
+    .day-content.active { display: block; }
+
+    .day-header { background: var(--pine); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+    .day-header-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(113,181,162,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .day-name { font-size: 16px; font-weight: 700; color: var(--alabaster); }
+    .day-meals-count { font-size: 12px; color: rgba(236,239,232,0.5); margin-top: 2px; }
+
+    .meal-card { background: var(--white); border-radius: 16px; padding: 16px; border: 0.5px solid var(--border); margin-bottom: 10px; }
+    .meal-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .meal-icon { width: 36px; height: 36px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .meal-icon.breakfast { background: rgba(210,160,60,0.12); }
+    .meal-icon.lunch     { background: rgba(113,181,162,0.15); }
+    .meal-icon.dinner    { background: rgba(27,63,47,0.08); }
+    .meal-time-badge { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+    .meal-name { font-size: 15px; font-weight: 700; color: var(--pine); margin-top: 1px; line-height: 1.3; }
+
+    .ingredients { margin-bottom: 12px; }
+    .ing-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; }
+    .ing-row:last-child { border-bottom: none; }
+    .ing-name { color: var(--pine); flex: 1; }
+    .ing-qty { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; margin-left: 12px; }
+
+    .prep-toggle { display: flex; align-items: center; justify-content: space-between; cursor: pointer; padding: 10px 0 0; border-top: 0.5px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; user-select: none; }
+    .prep-toggle svg { transition: transform 0.2s; flex-shrink: 0; }
+    .prep-toggle.open svg { transform: rotate(180deg); }
+    .prep-body { display: none; padding-top: 10px; font-size: 13px; color: var(--pine); line-height: 1.6; }
+    .prep-body.open { display: block; }
+
+    .shopping-section { margin: 14px 16px 0; }
+    .shopping-card { background: var(--white); border-radius: 16px; padding: 16px; border: 0.5px solid var(--border); margin-bottom: 10px; }
+    .shopping-cat-title { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--muted); text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .shopping-cat-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(113,181,162,0.12); display: flex; align-items: center; justify-content: center; }
+    .shopping-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 13px; color: var(--pine); cursor: pointer; }
+    .shopping-item:last-child { border-bottom: none; }
+    .shopping-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+    .shopping-item.checked .shopping-check { background: var(--aloe); border-color: var(--aloe); }
+    .shopping-item.checked .shopping-label { text-decoration: line-through; color: var(--muted); }
+    .shopping-label { flex: 1; }
+    .shopping-qty { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .tips-card { margin: 0 16px; background: var(--pine); border-radius: 16px; padding: 18px; margin-bottom: 10px; }
+    .tips-title { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--aloe); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .tip-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid rgba(255,255,255,0.08); }
+    .tip-item:last-child { border-bottom: none; }
+    .tip-num { width: 22px; height: 22px; border-radius: 6px; background: rgba(113,181,162,0.2); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--aloe); flex-shrink: 0; margin-top: 1px; }
+    .tip-text { font-size: 13px; color: rgba(236,239,232,0.8); line-height: 1.5; }
+
+    .upsell { margin: 0 16px 32px; background: var(--aloe); border-radius: 16px; padding: 18px; text-align: center; }
+    .upsell-eyebrow { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--pine); text-transform: uppercase; margin-bottom: 6px; opacity: 0.7; }
+    .upsell-title { font-size: 16px; font-weight: 700; color: var(--pine); margin-bottom: 6px; line-height: 1.3; }
+    .upsell-sub { font-size: 12px; color: var(--pine); opacity: 0.65; line-height: 1.5; margin-bottom: 14px; }
+    .upsell-btn { display: inline-block; background: var(--pine); color: var(--alabaster); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; border: none; border-radius: 10px; padding: 12px 24px; cursor: pointer; text-decoration: none; transition: opacity 0.15s; }
+    .upsell-btn:active { opacity: 0.85; }
+
+    .section-label { font-size: 10px; letter-spacing: 2px; font-weight: 700; color: var(--muted); text-transform: uppercase; padding: 0 16px; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo"><img src="https://sohealthy.al/wp-content/uploads/2026/01/icon-light-scaled.jpeg" alt="SoHealthy" /></div>
+  <div>
+    <div class="header-brand">SOHEALTHY</div>
+    <div class="header-title">Plani Dietik Falas — 7 Ditë</div>
+    <div class="header-sub">Nutrition by Pavli</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    FALAS
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Ditë</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Vakte/ditë</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">21</div><div class="hero-stat-label">Receta</div></div>
+  </div>
+</div>
+
+<div class="rules-card">
+  <div class="rules-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Rregullat e Planit</div>
+  <div class="rule-item"><div class="rule-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="rule-text"><strong>Oraret:</strong> Mëngjes 7–9 · Drekë 12–14 · Darkë 17–19</div></div>
+  <div class="rule-item"><div class="rule-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><div class="rule-text"><strong>Rendi i ngrënies:</strong> Perimet → Proteinat → Karbohidratet</div></div>
+  <div class="rule-item"><div class="rule-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a8 8 0 0 1-8-8c0-3.5 2-6.5 5-8l1 3 2-5 2 5 1-3c3 1.5 5 4.5 5 8a8 8 0 0 1-8 8z"/></svg></div><div class="rule-text"><strong>Uji:</strong> 2 litra ujë në ditë — shpesh uria është etje</div></div>
+  <div class="rule-item"><div class="rule-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="rule-text"><strong>Gatimi:</strong> Vaj ulliri ose gjalpë shtazor — jo vaj vegjetal</div></div>
+  <div class="rule-item"><div class="rule-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="rule-text"><strong>Nëse e prish planin:</strong> vazhdo me ditën tjetër — mos e braktis</div></div>
+</div>
+
+<div class="day-nav">
+  <div class="day-tabs">
+    <button class="day-tab active" onclick="showDay(0)">E Hënë</button>
+    <button class="day-tab" onclick="showDay(1)">E Martë</button>
+    <button class="day-tab" onclick="showDay(2)">E Mërkurë</button>
+    <button class="day-tab" onclick="showDay(3)">E Enjte</button>
+    <button class="day-tab" onclick="showDay(4)">E Premte</button>
+    <button class="day-tab" onclick="showDay(5)">E Shtunë</button>
+    <button class="day-tab" onclick="showDay(6)">E Diel</button>
+  </div>
+</div>
+
+<!-- ── DAYS ── -->
+
+<!-- DAY 0 -->
+<div class="day-content active" id="day-0">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Hënë — Dita 1</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Tost avokado me vezë të zier</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Bukë integrale</span><span class="ing-qty">1 fetë (40g)</span></div>
+      <div class="ing-row"><span class="ing-name">Avokado</span><span class="ing-qty">½ copë (~80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Vezë e zier</span><span class="ing-qty">1 copë</span></div>
+      <div class="ing-row"><span class="ing-name">Limon, kripë, piper</span><span class="ing-qty">sipas dëshirës</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Vendos bukën në toster derisa të marrë ngjyrë të artë. Shtyp avokadën me pirun, shto pak kripë, piper dhe disa pika lëng limoni. Lyej tostin. Ziej vezën 8–10 minuta, qëroje dhe vendose sipër.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Fileto pule me brokoli dhe sallatë greke</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Fileto pule e gatuar</span><span class="ing-qty">200g</span></div>
+      <div class="ing-row"><span class="ing-name">Brokoli i gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Domate</span><span class="ing-qty">1 e mesme</span></div>
+      <div class="ing-row"><span class="ing-name">Kastravec</span><span class="ing-qty">½ copë</span></div>
+      <div class="ing-row"><span class="ing-name">Ullinj të zinj</span><span class="ing-qty">20g</span></div>
+      <div class="ing-row"><span class="ing-name">Djathë i bardhë</span><span class="ing-qty">30g</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri</span><span class="ing-qty">1 lugë gjelle</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Gatuaje pulën në tigan me vaj ulliri, 5–6 minuta nga secila anë. Ziej brokolin 5–6 minuta — duhet të mbetet pak i fortë. Prit domaten dhe kastravecin, shto ullinjtë dhe djathin. Vishi me vaj ulliri, rigon, kripë dhe piper.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Supë thjerrëzash me spinaq</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Thjerrëza të kuqe</span><span class="ing-qty">60g të papërgatitura</span></div>
+      <div class="ing-row"><span class="ing-name">Spinaq i freskët</span><span class="ing-qty">100g</span></div>
+      <div class="ing-row"><span class="ing-name">Karotë</span><span class="ing-qty">1 e mesme (80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë + hudhër</span><span class="ing-qty">½ copë · 1 thelb</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri</span><span class="ing-qty">1 lugë gjelle</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Skuq qepën dhe hudhrën me vaj ulliri 2–3 minuta. Shto karotën dhe thjerrëzat. Hidh 600ml ujë dhe ziej 20 minuta. Shto spinaqin dhe ziej edhe 3–4 minuta. Sezono me kripë, piper dhe pak paprika.</div>
+  </div>
+</div>
+
+<!-- DAY 1 -->
+<div class="day-content" id="day-1">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Martë — Dita 2</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Kos me fara lini dhe luleshtrydhe</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Kos natyral, jo i ëmbëlsuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Fara lini të bluara</span><span class="ing-qty">1 lugë gjelle (10g)</span></div>
+      <div class="ing-row"><span class="ing-name">Luleshtrydhe të freskëta</span><span class="ing-qty">100g</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Hidh kosin në një tas. Laj luleshtrydhet, hiqu bishtat dhe priti në gjysma. Vendosi sipër kosit. Spërkat me fara lini të bluara. Nuk ka nevojë të shtosh sheqer.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Quinoa me ton dhe avokado</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Quinoa e gatuar</span><span class="ing-qty">100g</span></div>
+      <div class="ing-row"><span class="ing-name">Ton në ujë, konservë</span><span class="ing-qty">80g</span></div>
+      <div class="ing-row"><span class="ing-name">Avokado</span><span class="ing-qty">½ copë (~80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Kastravec + domate</span><span class="ing-qty">½ copë · 1 e vogël</span></div>
+      <div class="ing-row"><span class="ing-name">Limon + vaj ulliri</span><span class="ing-qty">½ limon · 1 lugë gjelle</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Ziej quinoan 15 minuta me ujë dyfish. Kulloje tonin. Prit avokadën, kastravecin dhe domaten. Përziej gjithçka dhe spërkat me lëng limoni, vaj ulliri, kripë dhe piper.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Sallatë me gjizë, domate dhe spec</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Gjizë</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Domate</span><span class="ing-qty">1 e mesme</span></div>
+      <div class="ing-row"><span class="ing-name">Spec jeshil + kastravec</span><span class="ing-qty">½ copë · ½ copë</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë jeshile</span><span class="ing-qty">2 bishta</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri</span><span class="ing-qty">1 lugë çaji</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Prit domaten, specin, kastravecin dhe qepën jeshile në copa. Vendosi në tas, shto gjizën sipër. Spërkat me vaj ulliri, kripë dhe piper. Shërbeje menjëherë.</div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-content" id="day-2">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Mërkurë — Dita 3</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Vezë të ziera me bajame dhe mollë</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Vezë të ziera</span><span class="ing-qty">2 copë</span></div>
+      <div class="ing-row"><span class="ing-name">Bajame</span><span class="ing-qty">15g</span></div>
+      <div class="ing-row"><span class="ing-name">Mollë e freskët</span><span class="ing-qty">1 e mesme</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Zie vezët 8–10 minuta. Qëroji dhe shoqëroji me bajame dhe mollën e prerë në feta. Mëngjes i shpejtë dhe ngopës.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Fileto pule me patate të ëmbël dhe karotë</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Fileto pule e gatuar</span><span class="ing-qty">200g</span></div>
+      <div class="ing-row"><span class="ing-name">Patate e ëmbël e gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Karotë</span><span class="ing-qty">2 të mesme (150g)</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri + rozmarinë</span><span class="ing-qty">1 lugë gjelle · sipas dëshirës</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Piq pataten dhe karotat në copa me vaj ulliri, kripë dhe rozmarinë në 200°C për 25–30 minuta. Gatuaje pulën në tigan 5–6 minuta nga secila anë.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Supë karote me kërpudha</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Karotë</span><span class="ing-qty">3 të mesme (200g)</span></div>
+      <div class="ing-row"><span class="ing-name">Kërpudha të freskëta</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë + hudhër</span><span class="ing-qty">½ copë · 1 thelb</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri</span><span class="ing-qty">1 lugë gjelle</span></div>
+      <div class="ing-row"><span class="ing-name">Ujë ose supë perimesh</span><span class="ing-qty">500ml</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Skuq qepën dhe hudhrën me vaj ulliri. Shto karotat dhe ujin. Ziej 20 minuta. Skuq kërpudhat veçmas 5 minuta. Grije supën me blender. Shërbeje me kërpudhat sipër.</div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-content" id="day-3">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Enjte — Dita 4</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Tost avokado me fara luledielli</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Bukë integrale</span><span class="ing-qty">1 fetë (40g)</span></div>
+      <div class="ing-row"><span class="ing-name">Avokado</span><span class="ing-qty">½ copë (~80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Fara luledielli</span><span class="ing-qty">15g</span></div>
+      <div class="ing-row"><span class="ing-name">Limon, kripë, piper</span><span class="ing-qty">sipas dëshirës</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Tostoje bukën. Shtyp avokadën, shto kripë, piper dhe limon. Lyej tostin dhe spërkat me fara luledielli. Gati brenda 5 minutave.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Peshk kocë me sallatë verore dhe panxhar</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Fileto peshku kocë</span><span class="ing-qty">250g</span></div>
+      <div class="ing-row"><span class="ing-name">Panxhar i gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Kastravec + domate</span><span class="ing-qty">1 i vogël · 1 e mesme</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë jeshile</span><span class="ing-qty">2 bishta</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri + limon</span><span class="ing-qty">1 lugë gjelle · ½ limon</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Kalo peshkun me kripë, piper dhe kopër. Gatuaje në tigan 3–4 minuta nga secila anë. Prit panxharin, kastravecin dhe domaten. Shto qepën jeshile. Vishi me vaj ulliri dhe limon.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Spinaq i gatuar me vezë dhe djathë dhie</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Spinaq i freskët</span><span class="ing-qty">200g</span></div>
+      <div class="ing-row"><span class="ing-name">Vezë e plotë</span><span class="ing-qty">1 copë</span></div>
+      <div class="ing-row"><span class="ing-name">Djathë dhie</span><span class="ing-qty">20g</span></div>
+      <div class="ing-row"><span class="ing-name">Hudhër + vaj ulliri</span><span class="ing-qty">1 thelb · 1 lugë çaji</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Skuq hudhrën me vaj ulliri 1 minutë. Shto spinaqin dhe lëre të zvogëlohet 3–4 minuta. Shto kripë dhe limon. Gatuaje vezën sipas dëshirës. Shërbeje spinaqin me vezën sipër dhe djathin e dhisë të thërrmuar.</div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div class="day-content" id="day-4">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Premte — Dita 5</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Kos me fara chia dhe kajsi</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Kos natyral, jo i ëmbëlsuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Fara chia</span><span class="ing-qty">10g</span></div>
+      <div class="ing-row"><span class="ing-name">Kajsi të freskëta</span><span class="ing-qty">3–4 copë (100g)</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Natën paraprakisht (ose 30 minuta para), hidh farat chia në kos dhe përziej — do të fryhen si xhel i trashë. Vendos kajsitë e prera pa bërthamë sipër.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Fileto pule me bizele dhe sallatë jeshile</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Fileto pule e gatuar</span><span class="ing-qty">200g</span></div>
+      <div class="ing-row"><span class="ing-name">Bizele të freskëta ose të ngrira</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Marulë/sallatë jeshile</span><span class="ing-qty">80g</span></div>
+      <div class="ing-row"><span class="ing-name">Kastravec + domate</span><span class="ing-qty">½ copë · 1 e vogël</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri</span><span class="ing-qty">1 lugë gjelle</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Gatuaje pulën 5–6 minuta nga secila anë. Ziej bizelet 5–7 minuta (të freskëta) ose 3–4 min (të ngrira). Shpëlaj sallatën, prit kastravecin dhe domaten. Vishi me vaj ulliri, kripë dhe piper.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Supë spinaqi me ton dhe arra</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Spinaq i freskët</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Ton në ujë, konservë</span><span class="ing-qty">60g</span></div>
+      <div class="ing-row"><span class="ing-name">Arra</span><span class="ing-qty">15g</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë + hudhër + vaj ulliri</span><span class="ing-qty">½ · 1 thelb · 1 lugë çaji</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Skuq qepën dhe hudhrën 2 minuta. Shto spinaqin dhe gatuaje 3 minuta. Hidh 500ml ujë dhe ziej 10 minuta. Grije me blender. Vendos tonin sipër dhe spërkat me arrat e grira trashë.</div>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+<div class="day-content" id="day-5">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Shtunë — Dita 6</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Vezë të ziera me bajame dhe pjeshkë</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Vezë të ziera</span><span class="ing-qty">2 copë</span></div>
+      <div class="ing-row"><span class="ing-name">Bajame</span><span class="ing-qty">10g</span></div>
+      <div class="ing-row"><span class="ing-name">Pjeshkë e freskët</span><span class="ing-qty">1 e mesme</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Zie vezët 8–10 minuta. Qëroji dhe shoqëroji me bajame dhe pjeshkën e prerë në feta. Pjeshka është frut tipik i verës shqiptare, e pasur me vitamina dhe fibra.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Quinoa me fileto pule, panxhar dhe kivi</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Quinoa e gatuar</span><span class="ing-qty">100g</span></div>
+      <div class="ing-row"><span class="ing-name">Fileto pule e gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Panxhar i gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Kivi</span><span class="ing-qty">1 copë</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri + limon</span><span class="ing-qty">1 lugë gjelle · pak pika</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Gatuaje quinoan 15 minuta me ujë dyfish. Gatuaje pulën në tigan. Prit panxharin në kubikë. Përziej quinoan me panxharin dhe pulën, vishi me vaj ulliri dhe limon. Shërbeje me kivin në anë.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Sallatë greke e lehtë</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Domate</span><span class="ing-qty">2 të mesme</span></div>
+      <div class="ing-row"><span class="ing-name">Kastravec + spec jeshil</span><span class="ing-qty">1 i vogël · ½ copë</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë e kuqe</span><span class="ing-qty">¼ copë</span></div>
+      <div class="ing-row"><span class="ing-name">Ullinj të zinj</span><span class="ing-qty">20g</span></div>
+      <div class="ing-row"><span class="ing-name">Djathë i bardhë</span><span class="ing-qty">40g</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri + rigon</span><span class="ing-qty">1 lugë gjelle · sipas dëshirës</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Prit domatet, kastravecin, specin dhe qepën hollë. Vendosi në tas, shto ullinjtë dhe djathin në kubikë. Vishi me vaj ulliri, rigon, kripë dhe piper. Mos e përziej shumë.</div>
+  </div>
+</div>
+
+<!-- DAY 6 -->
+<div class="day-content" id="day-6">
+  <div class="day-header"><div class="day-header-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="day-name">E Diel — Dita 7</div><div class="day-meals-count">3 vakte · Mëngjes, Drekë, Darkë</div></div></div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon breakfast"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="meal-time-badge">Mëngjes · 7:00–9:00</div><div class="meal-name">Tost avokado me fara luledielli dhe limon</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Bukë integrale</span><span class="ing-qty">1 fetë (40g)</span></div>
+      <div class="ing-row"><span class="ing-name">Avokado</span><span class="ing-qty">½ copë (~80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Fara luledielli</span><span class="ing-qty">15g</span></div>
+      <div class="ing-row"><span class="ing-name">Limon, kripë, piper</span><span class="ing-qty">sipas dëshirës</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Tostoje bukën. Shtyp avokadën, sezonoje me kripë, piper dhe limon. Lyej tostin dhe spërkat me fara luledielli. Konsumoje menjëherë.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon lunch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div><div><div class="meal-time-badge">Drekë · 12:00–14:00</div><div class="meal-name">Biftek viçi me patate të ëmbël dhe sallatë panxhari</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Biftek viçi i gatuar</span><span class="ing-qty">120g</span></div>
+      <div class="ing-row"><span class="ing-name">Patate e ëmbël e gatuar</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Panxhar i gatuar</span><span class="ing-qty">100g</span></div>
+      <div class="ing-row"><span class="ing-name">Karotë</span><span class="ing-qty">1 e mesme (80g)</span></div>
+      <div class="ing-row"><span class="ing-name">Vaj ulliri + limon</span><span class="ing-qty">1 lugë gjelle · pak pika</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Piq pataten në kubikë në 200°C për 25 minuta. Kalo biftekun me kripë, piper dhe trumzë. Gatuaje 3–4 minuta nga secila anë. Lëre të pushojë 2–3 minuta. Prit panxharin dhe karotën në feta, vishi me vaj ulliri dhe limon.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-header"><div class="meal-icon dinner"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--pine)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="meal-time-badge">Darkë · 17:00–19:00</div><div class="meal-name">Supë karote me lulelakër dhe portokall</div></div></div>
+    <div class="ingredients">
+      <div class="ing-row"><span class="ing-name">Karotë</span><span class="ing-qty">2 të mesme (150g)</span></div>
+      <div class="ing-row"><span class="ing-name">Lulelakër</span><span class="ing-qty">150g</span></div>
+      <div class="ing-row"><span class="ing-name">Portokall</span><span class="ing-qty">lëngu i ½ portokalli</span></div>
+      <div class="ing-row"><span class="ing-name">Qepë + vaj ulliri</span><span class="ing-qty">½ copë · 1 lugë çaji</span></div>
+      <div class="ing-row"><span class="ing-name">Xhenxhefil (opsional)</span><span class="ing-qty">copëz e vogël</span></div>
+    </div>
+    <div class="prep-toggle" onclick="togglePrep(this)">Përgatitja<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+    <div class="prep-body">Skuq qepën me vaj ulliri 2 minuta. Shto karotat dhe lulelakrën. Hidh 500ml ujë dhe ziej 20 minuta. Grije me blender. Shto lëngun e portokallit dhe xhenxhefilin. Ziej edhe 2 minuta dhe shërbeje të ngrohtë.</div>
+  </div>
+</div>
+
+<!-- SHOPPING LIST -->
+<div class="section-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Lista e Blerjeve</div>
+<div class="shopping-section">
+  <div class="shopping-card">
+    <div class="shopping-cat-title"><div class="shopping-cat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>Proteina</div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Fileto pule</span><span class="shopping-qty">~1 kg</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Fileto peshku kocë</span><span class="shopping-qty">~250g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Ton në ujë, konservë</span><span class="shopping-qty">~2 kuti</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Vezë</span><span class="shopping-qty">~8 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Biftek viçi</span><span class="shopping-qty">~150g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Gjizë</span><span class="shopping-qty">~150g</span></div>
+  </div>
+  <div class="shopping-card">
+    <div class="shopping-cat-title"><div class="shopping-cat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12"/><path d="M12 6v6l4 2"/></svg></div>Perime sezonale</div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Spinaq i freskët</span><span class="shopping-qty">~500g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Brokoli</span><span class="shopping-qty">~300g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Lulelakër</span><span class="shopping-qty">~200g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Karotë</span><span class="shopping-qty">~8 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Patate e ëmbël</span><span class="shopping-qty">~2 të mesme</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Domate</span><span class="shopping-qty">~8 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Kastravec</span><span class="shopping-qty">~4 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Spec jeshil</span><span class="shopping-qty">~2 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Panxhar i gatuar</span><span class="shopping-qty">~500g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Kërpudha</span><span class="shopping-qty">~200g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Bizele të freskëta ose të ngrira</span><span class="shopping-qty">~200g</span></div>
+  </div>
+  <div class="shopping-card">
+    <div class="shopping-cat-title"><div class="shopping-cat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>Fruta, Bulmet &amp; Yndyrna</div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Avokado</span><span class="shopping-qty">~4 copë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Luleshtrydhe, kajsi, pjeshkë, mollë, kivi</span><span class="shopping-qty">sipas recetave</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Limon + portokall</span><span class="shopping-qty">~3 limon · 1 portokall</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Kos natyral</span><span class="shopping-qty">~400g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Djathë i bardhë + djathë dhie</span><span class="shopping-qty">~100g · ~50g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Vaj ulliri</span><span class="shopping-qty">~1 shishe</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Ullinj të zinj</span><span class="shopping-qty">~100g</span></div>
+  </div>
+  <div class="shopping-card">
+    <div class="shopping-cat-title"><div class="shopping-cat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>Drithëra, Arra &amp; Fara</div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Quinoa</span><span class="shopping-qty">~200g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Bukë integrale</span><span class="shopping-qty">~1 paketë</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Thjerrëza të kuqe</span><span class="shopping-qty">~100g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Bajame + arra</span><span class="shopping-qty">~50g · ~30g</span></div>
+    <div class="shopping-item" onclick="toggleCheck(this)"><div class="shopping-check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span class="shopping-label">Fara lini + chia + luledielli</span><span class="shopping-qty">~50g · ~30g · ~50g</span></div>
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="section-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Këshilla</div>
+<div class="tips-card">
+  <div class="tips-title"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--aloe)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Për rezultate më të mira</div>
+  <div class="tip-item"><div class="tip-num">1</div><div class="tip-text">Gatuaj sasi më të mëdha për drekën — pula dhe quinoa mund të gatuhen për 2–3 ditë dhe të ruhen në frigorifer.</div></div>
+  <div class="tip-item"><div class="tip-num">2</div><div class="tip-text">Darkën mos e vono — konsumoje jo më vonë se ora 19:00.</div></div>
+  <div class="tip-item"><div class="tip-num">3</div><div class="tip-text">Lëviz çdo ditë — edhe 30 minuta ecje ditore ndihmojnë shumë.</div></div>
+  <div class="tip-item"><div class="tip-num">4</div><div class="tip-text">Gjumi — 7–8 orë gjumë ndikojnë direkt në humbjen e peshës.</div></div>
+  <div class="tip-item"><div class="tip-num">5</div><div class="tip-text">Mos harro ujin — shpesh uria është etje e maskuar.</div></div>
+</div>
+
+<!-- UPSELL -->
+<div class="upsell">
+  <div class="upsell-eyebrow">HAPI TJETËR</div>
+  <div class="upsell-title">Dëshiron plan 14-ditor të personalizuar?</div>
+  <div class="upsell-sub">Plani premium i SoHealthy përshtatet me profilin tënd nutricional, produktet dhe objektivin tënd specifik.</div>
+  <a href="https://sohealthy.al" class="upsell-btn">Zbulo Paketat SoHealthy</a>
+</div>
+
+<script>
+  function showDay(idx) {
+    document.querySelectorAll('.day-tab').forEach((t,i) => t.classList.toggle('active', i===idx))
+    document.querySelectorAll('.day-content').forEach((c,i) => c.classList.toggle('active', i===idx))
+    document.querySelector('.day-nav').scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }
+  function togglePrep(el) {
+    el.classList.toggle('open')
+    el.nextElementSibling.classList.toggle('open')
+  }
+  function toggleCheck(el) {
+    el.classList.toggle('checked')
+  }
+</script>
+</body>
+</html>
